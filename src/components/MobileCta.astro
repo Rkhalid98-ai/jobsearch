@@ -1,0 +1,63 @@
+---
+/**
+ * Phone-only bar that keeps the signup one tap away once the hero form has
+ * scrolled off. Hidden while any waitlist form is on screen, after joining,
+ * and without JavaScript (src/scripts/waitlist.ts turns it on).
+ */
+import { OFFER } from '../data/site';
+---
+
+<div class="mcta" data-mobile-cta hidden>
+  <p class="mcta-text">{OFFER.short}</p>
+  <a class="btn btn--honey btn--sm" href="#closing-email" data-focus-email="closing">Join the waitlist</a>
+</div>
+
+<style>
+  .mcta {
+    position: fixed;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--evergreen-900);
+    color: var(--on-dark);
+    box-shadow:
+      0 12px 32px -8px rgba(6, 29, 23, 0.5),
+      inset 0 0 0 1px var(--dark-line);
+    transform: translateY(0);
+    transition:
+      transform var(--dur-med) var(--ease-out),
+      opacity var(--dur-med) ease;
+  }
+
+  .mcta[hidden] {
+    display: none;
+  }
+
+  .mcta.is-off {
+    transform: translateY(calc(100% + 2rem));
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mcta-text {
+    font-size: var(--text-small);
+    font-weight: 650;
+  }
+
+  .mcta :global(.btn:focus-visible) {
+    outline-color: var(--honey);
+  }
+
+  @media (min-width: 48rem) {
+    .mcta {
+      display: none !important;
+    }
+  }
+</style>

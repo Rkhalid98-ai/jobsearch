@@ -1,0 +1,76 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a href="/" class="footer-home" aria-label="Landed By home"><Logo tone="light" /></a>
+    <nav aria-label="Footer">
+      <ul role="list" class="footer-links">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></li>
+      </ul>
+    </nav>
+    <p class="footer-legal">© {year} Landed By. Landed By applies to jobs on your behalf. We don’t guarantee interviews or offers.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-7) calc(var(--space-7) + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 48rem) {
+    .footer-inner {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+    }
+
+    .footer-links {
+      justify-content: flex-end;
+    }
+
+    .footer-legal {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .footer-home {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--body);
+  }
+
+  .footer-links a:hover {
+    color: var(--ink);
+  }
+
+  .footer-legal {
+    font-size: var(--text-micro);
+    color: var(--muted);
+  }
+</style>

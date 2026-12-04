@@ -1,0 +1,51 @@
+---
+import Simple from '../layouts/Simple.astro';
+import { SITE } from '../data/site';
+---
+
+<Simple
+  title="Privacy policy | Landed By"
+  description="What Landed By collects when you join the waitlist, why, and how to have it deleted."
+>
+  <h1>Privacy policy</h1>
+  <p class="simple-meta">Last updated December 4, 2026. This covers the waitlist on landedby.com.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li>Your email address, when you join the waitlist.</li>
+    <li>Your answers to the optional questions after you join: target role, level and timing.</li>
+    <li>
+      How you found us: the campaign tags in the link you followed (for example <code>utm_source</code>), the page
+      that sent you, and the first page you saw.
+    </li>
+    <li>Your approximate country, from the network request, so we know where to launch first.</li>
+  </ul>
+  <p>
+    We don’t use advertising pixels or third-party analytics on this site. Your browser keeps how you found us in its
+    own storage for 30 days so we can attribute a later signup; it’s only sent to us if you join.
+  </p>
+
+  <h2>Why we collect it</h2>
+  <p>
+    To tell you when founding spots open, to give you founding-member pricing, and to decide which job searches to
+    support first. We don’t sell or rent your information.
+  </p>
+
+  <h2>Where it’s stored</h2>
+  <p>
+    The site and the waitlist database run on Cloudflare. A notification of each new signup is also posted to a
+    private channel our team uses.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <p>
+    Until we launch and for 12 months after, unless you become a customer (then our customer privacy policy applies)
+    or ask us to delete it sooner.
+  </p>
+
+  <h2>Your choices</h2>
+  <p>
+    Every email we send has an unsubscribe link. To see, correct or delete what we hold about you, email
+    <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> and we’ll do it within 30 days.
+  </p>
+</Simple>

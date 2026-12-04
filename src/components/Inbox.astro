@@ -1,0 +1,258 @@
+---
+/** The Application Inbox (plan §8), shown as an example inbox. */
+import Icon from './Icon.astro';
+
+const FOLDERS = [
+  { name: 'Interviews', count: 1, active: true },
+  { name: 'Recruiters', count: 2 },
+  { name: 'Confirmations', count: 38 },
+  { name: 'Rejections', count: 4 },
+];
+
+const MESSAGES = [
+  {
+    from: 'Kestrel Health',
+    subject: 'Interview request: Lifecycle Marketing Manager',
+    preview: 'Would you be available for a 30-minute call this week?',
+    time: '9:05 AM',
+    tag: 'Interview',
+    unread: true,
+  },
+  {
+    from: 'Fernway Talent',
+    subject: 'Quick question about your application',
+    preview: 'Thanks for applying. Are you open to a hybrid schedule?',
+    time: 'Yesterday',
+    tag: 'Recruiter',
+    unread: true,
+  },
+  {
+    from: 'Harbor & Pine',
+    subject: 'We received your application',
+    preview: 'Thank you for applying for Marketing Manager.',
+    time: 'Mon',
+    tag: 'Confirmation',
+  },
+];
+---
+
+<section class="section section--mist" aria-labelledby="inbox-title">
+  <div class="container inbox-grid">
+    <div class="inbox-copy">
+      <h2 id="inbox-title">Every employer reply, in one place.</h2>
+      <p class="lead">
+        We set up an application email address just for your search. Confirmations, recruiter replies and interview
+        requests land in your dashboard, each one linked to its application.
+      </p>
+      <ul class="inbox-points" role="list">
+        <li>
+          <Icon name="calendar" size={20} />
+          <span>Interview requests reach your personal email right away.</span>
+        </li>
+        <li>
+          <Icon name="letter" size={20} />
+          <span>Reply to recruiters from your dashboard, or move to your own phone and email.</span>
+        </li>
+        <li>
+          <Icon name="inbox" size={20} />
+          <span>Your personal inbox stays clear of job-search noise.</span>
+        </li>
+      </ul>
+    </div>
+
+    <figure class="inbox" aria-label="Example application inbox">
+      <div class="inbox-frame">
+        <ul class="inbox-folders" role="list">
+          {
+            FOLDERS.map((f) => (
+              <li class:list={['inbox-folder', { 'is-active': f.active }]}>
+                <span>{f.name}</span>
+                <span class="num inbox-folder-count">{f.count}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="inbox-list" role="list">
+          {
+            MESSAGES.map((m) => (
+              <li class:list={['inbox-msg', { 'is-unread': m.unread }]}>
+                <div class="inbox-msg-top">
+                  <span class="inbox-from">{m.from}</span>
+                  <span class="inbox-time num">{m.time}</span>
+                </div>
+                <p class="inbox-subject">{m.subject}</p>
+                <p class="inbox-preview">{m.preview}</p>
+                <span class:list={['inbox-tag', `inbox-tag--${m.tag.toLowerCase()}`]}>{m.tag}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <figcaption class="inbox-caption">Example inbox. Companies shown are fictional.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .inbox-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+
+  @media (min-width: 62rem) {
+    .inbox-grid {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-items: center;
+    }
+  }
+
+  .inbox-copy .lead {
+    margin-top: var(--space-5);
+    color: var(--muted);
+  }
+
+  .inbox-points {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .inbox-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .inbox-points :global(.icon) {
+    flex: none;
+    margin-top: 0.15em;
+    color: var(--evergreen-700);
+  }
+
+  .inbox-frame {
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px var(--line),
+      var(--shadow-paper);
+  }
+
+  .inbox-folders {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .inbox-folder {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex: none;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-micro);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .inbox-folder.is-active {
+    background: var(--evergreen-900);
+    color: var(--on-dark);
+  }
+
+  .inbox-folder-count {
+    font-weight: 500;
+  }
+
+  .inbox-msg {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    padding: var(--space-4) var(--space-5) var(--space-4) var(--space-6);
+  }
+
+  .inbox-msg + .inbox-msg {
+    border-top: 1px solid var(--line);
+  }
+
+  .inbox-msg.is-unread::before {
+    content: '';
+    position: absolute;
+    left: var(--space-4);
+    top: 1.45rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--evergreen-700);
+  }
+
+  .inbox-msg-top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .inbox-from {
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .inbox-msg:not(.is-unread) .inbox-from {
+    font-weight: 550;
+  }
+
+  .inbox-time {
+    flex: none;
+    font-size: var(--text-micro);
+    color: var(--muted);
+  }
+
+  .inbox-subject {
+    font-size: var(--text-small);
+    color: var(--ink);
+    font-weight: 550;
+  }
+
+  .inbox-preview {
+    font-size: var(--text-small);
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .inbox-tag {
+    justify-self: start;
+    margin-top: var(--space-2);
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .inbox-tag--interview {
+    background: var(--honey-100);
+    color: #7a5200;
+  }
+
+  .inbox-tag--recruiter {
+    background: var(--tint-sky);
+    color: #234a72;
+  }
+
+  .inbox-tag--confirmation {
+    background: var(--signal-100);
+    color: #146c3e;
+  }
+
+  .inbox-caption {
+    margin-top: var(--space-3);
+    text-align: center;
+    font-size: var(--text-micro);
+    color: var(--muted);
+  }
+</style>

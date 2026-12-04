@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars (never commit .dev.vars) for `npm run cf:dev`.
+# Optional. Each new signup is also posted here; D1 is the record either way.
+# Discord: Server Settings → Integrations → Webhooks → New Webhook → Copy Webhook URL
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/000000000000000000/replace-with-your-token

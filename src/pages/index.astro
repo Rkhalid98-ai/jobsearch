@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Compare from '../components/Compare.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import SampleApplication from '../components/SampleApplication.astro';
+import Inbox from '../components/Inbox.astro';
+import Rules from '../components/Rules.astro';
+import Pricing from '../components/Pricing.astro';
+import Faq from '../components/Faq.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import Footer from '../components/Footer.astro';
+import MobileCta from '../components/MobileCta.astro';
+import { SITE } from '../data/site';
+import { FAQ } from '../data/faq';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    logo: `${SITE.url}/apple-touch-icon.png`,
+    email: SITE.contactEmail,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+---
+
+<Base title={SITE.title} description={SITE.description} structuredData={structuredData}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Compare />
+    <HowItWorks />
+    <SampleApplication />
+    <Inbox />
+    <Rules />
+    <Pricing />
+    <Faq />
+    <ClosingCta />
+  </main>
+  <Footer />
+  <MobileCta />
+</Base>
+
+<script>
+  import '../scripts/waitlist';
+</script>
