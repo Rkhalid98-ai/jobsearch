@@ -5,10 +5,11 @@ Its one job is to turn visitors from the first videos into waitlist signups, wit
 each signup recorded (plan §14, Phase 0).
 
 - **Site:** static [Astro](https://astro.build) build, served by Cloudflare Pages.
-- **Waitlist API:** two Pages Functions that store signups in Cloudflare D1. An optional Discord
+- **Waitlist API:** Pages Functions that store signups and daily visit counts in Cloudflare D1. An optional Discord
   webhook posts each new signup.
 - **No tracking scripts.** No pixels, no third-party analytics. Attribution (UTM and `ref`) is
-  captured first-party and saved with each signup.
+  captured first-party and saved with each signup, and visits are counted per day and per link in
+  D1, so each link's conversion rate is one query.
 
 Deploying for the first time? Work through [`checklist/01-launch-cloudflare.md`](checklist/01-launch-cloudflare.md).
 
@@ -34,7 +35,7 @@ npm run cf:dev                   # http://localhost:8788
 |---|---|
 | `npm run check` | TypeScript and Astro templates |
 | `npm run build` | Production build into `dist/` |
-| `npm run test:e2e` | Runs against `npm run cf:dev`. Covers phone layout, the example dashboard, the sticky bar, validation, the email typo hint, signup, profile answers, reduced motion and console errors. Needs Playwright with Chromium. `BASE=https://… npm run test:e2e` points it elsewhere. |
+| `npm run test:e2e` | Runs against `npm run cf:dev`. Covers phone layout, the example dashboard, the sticky bar, validation, the email typo hint, the visit count, signup, profile answers, reduced motion and console errors. Needs Playwright with Chromium. `BASE=https://… npm run test:e2e` points it elsewhere. |
 
 Last measured (local build, Lighthouse mobile): Performance, Accessibility, Best Practices and SEO
 all 100; LCP 1.7 s, CLS 0, TBT 40 ms. axe-core finds 0 WCAG 2.2 AA violations on every page,
@@ -73,6 +74,10 @@ email + first-touch UTM/ref ──▶ POST /api/waitlist
 ◀── { ok, token } ─────────────
 role / level / timing ────────▶ POST /api/waitlist/profile
                                  token → UPDATE that row ─────────▶ Discord
+
+on landing, once per session:
+this link's UTM/ref + referrer host ─▶ POST /api/visit
+                                 bots skipped, +1 for (day, tags) ▶ visits row
 ```
 
 Design decisions, and why:
@@ -86,6 +91,10 @@ Design decisions, and why:
 - **Profile questions come after the email is saved**, so the extra questions can't cost a signup.
 - **Attribution is first-touch**, kept in `localStorage` for 30 days, so a visitor who arrives from a
   video and signs up a week later is still credited to that video.
+- **Tags are lowercased on the server**, so `Instagram` and `instagram` count as one source.
+- **Visits are counts, not records.** `visits` holds one row per day per combination of tags,
+  referring site and country, with a counter. No cookie, IP or ID, so it needs no consent banner.
+  A visit is counted once per browser session, for the link that session was opened with.
 
 ## Export signups
 
@@ -97,9 +106,21 @@ npx wrangler d1 execute landedby-waitlist --remote --json --command \
 # Signups by source
 npx wrangler d1 execute landedby-waitlist --remote --command \
   "SELECT coalesce(utm_source, ref, '(direct)') AS source, utm_campaign, count(*) AS n FROM waitlist GROUP BY 1, 2 ORDER BY n DESC"
+
+# Visits, signups and conversion rate per link (all time; add WHERE day >= '2026-12-01' to narrow)
+npx wrangler d1 execute landedby-waitlist --remote --command \
+  "WITH v AS (SELECT utm_source AS src, utm_medium AS med, utm_campaign AS camp, utm_content AS cont, sum(visits) AS visits FROM visits GROUP BY 1, 2, 3, 4), s AS (SELECT lower(coalesce(utm_source, '')) AS src, lower(coalesce(utm_medium, '')) AS med, lower(coalesce(utm_campaign, '')) AS camp, lower(coalesce(utm_content, '')) AS cont, count(*) AS signups FROM waitlist GROUP BY 1, 2, 3, 4) SELECT v.*, coalesce(s.signups, 0) AS signups, round(100.0 * coalesce(s.signups, 0) / v.visits, 1) AS pct FROM v LEFT JOIN s USING (src, med, camp, cont) ORDER BY v.visits DESC"
+
+# Untagged visits by referring site
+npx wrangler d1 execute landedby-waitlist --remote --command \
+  "SELECT coalesce(nullif(referrer_host, ''), '(none)') AS site, sum(visits) AS visits FROM visits WHERE utm_source = '' AND ref = '' GROUP BY 1 ORDER BY 2 DESC"
 ```
 
-The table schema is in `migrations/0001_waitlist.sql`. Add schema changes as new numbered files and
+A row with every tag empty is untagged traffic. A visit is credited to the link that session was
+opened with, while a signup keeps its first touch for 30 days, so someone who comes back later
+through a different link counts as a visit to both links but a signup for the first.
+
+The table schemas are in `migrations/`. Add schema changes as new numbered files and
 run `npm run db:migrate:remote`.
 
 ## Project layout
@@ -113,7 +134,7 @@ src/
   scripts/         waitlist.ts (form, attribution, sticky bar), feed.ts (example dashboard)
   styles/          global.css: design tokens and base styles
   lib/server.ts    shared helpers for the Functions
-functions/api/waitlist/   index.ts (signup) and profile.ts (answers after signup)
+functions/api/     visit.ts (daily visit counts); waitlist/index.ts (signup) and profile.ts (answers)
 migrations/        D1 schema
 public/            _headers, robots.txt, favicon, share image
 scripts/og/        source for the share image and iOS icon

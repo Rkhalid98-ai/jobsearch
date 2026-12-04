@@ -7,15 +7,15 @@ test has run to a clear result.
 
 ## P1: Measure
 
-Today the database records signups and their source, but nothing records visits, so there is no
-conversion rate yet.
+The database records signups and their source, and `visits` counts landings per day and per link,
+so conversion by link is one query (see "Export signups" in the README).
 
 - [ ] **(you)** Decide on visit counting. Recommended first step: **Cloudflare Web Analytics** (free,
       no cookies, no consent banner in most places). Pages project → Metrics → enable. Gives visits
       by page, referrer and country. It doesn't split by UTM.
-- [ ] **(Claude)** If per-campaign conversion is needed: a tiny first-party counter (a Function that
-      stores daily visit counts by `utm_campaign` and `ref` in D1, no cookies). Then
-      conversion = signups ÷ visits per campaign, from one query.
+- [x] **(Claude)** First-party visit counter: `POST /api/visit` stores daily counts by UTM tags,
+      `ref`, referring site and country in D1, no cookies (`migrations/0002_visits.sql`).
+- [ ] **(you)** Run `npm run db:migrate:remote` once so production has the `visits` table.
 - [ ] **(you)** Before paid ads: decide on ad pixels (Meta, TikTok, Google). Each one needs a consent
       approach and a privacy policy update. `LIVE_HOSTS` in `src/data/site.ts` is there so pixels
       load only on the live domain.

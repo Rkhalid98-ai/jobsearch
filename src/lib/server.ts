@@ -2,6 +2,8 @@
  * Helpers shared by the Pages Functions in functions/api/. Kept in src/ so the
  * functions directory holds only routes.
  */
+import { ATTRIBUTION_KEYS } from '../data/waitlist';
+
 export const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -11,6 +13,17 @@ export const json = (body: unknown, status = 200) =>
 /** Collapse whitespace, trim, cap length. Non-strings become ''. */
 export const text = (value: unknown, max: number) =>
   typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : '';
+
+export type Attribution = Record<(typeof ATTRIBUTION_KEYS)[number], string | null>;
+
+/**
+ * UTM and ref values from a request body, lowercased so "Instagram" and
+ * "instagram" count as one source. Missing or blank values become null.
+ */
+export function attributionFrom(value: unknown): Attribution {
+  const raw = (value && typeof value === 'object' ? value : {}) as Record<string, unknown>;
+  return Object.fromEntries(ATTRIBUTION_KEYS.map((k) => [k, text(raw[k], 200).toLowerCase() || null])) as Attribution;
+}
 
 /** Escape Discord markdown so visitor-typed text can't restyle or ping. */
 export const md = (value: string) => value.replace(/[\\*_~`|>#[\]()@-]/g, '\\$&');

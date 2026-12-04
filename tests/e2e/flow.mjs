@@ -38,7 +38,13 @@ async function newPage(options) {
 {
   const page = await newPage({ ...devices['iPhone 13'] });
   const unique = `e2e-${Date.now()}@gmail.com`;
-  await page.goto(`${BASE}/?utm_source=tiktok&utm_campaign=e2e&ref=tester`);
+  const visit = page.waitForRequest((r) => r.url().endsWith('/api/visit'), { timeout: 5000 }).catch(() => null);
+  await page.goto(`${BASE}/?utm_source=TikTok&utm_campaign=e2e&ref=tester`);
+  const visitRequest = await visit;
+  const visitStatus = (await visitRequest?.response())?.status();
+  check(visitStatus === 204, `landing is counted once (POST /api/visit → ${visitStatus ?? 'not sent'})`);
+  const visitBody = JSON.parse(visitRequest?.postData() ?? '{}');
+  check(visitBody.attribution?.utm_source === 'TikTok', 'visit count carries the link tags');
 
   const widths = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   check(widths[0] === widths[1], `no sideways scrolling on a phone (${widths[0]} vs ${widths[1]}px)`);

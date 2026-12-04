@@ -1,7 +1,8 @@
 /**
- * Waitlist forms, attribution capture, sharing and the phone sticky bar.
+ * Waitlist forms, attribution capture, visit counting, sharing and the phone sticky bar.
  *
- * API contract (functions/api/waitlist/*):
+ * API contract (functions/api/*):
+ *   POST /api/visit             { attribution, referrer (host only) } → 204, once per session
  *   POST /api/waitlist          { email, form, attribution, referrer, landing, elapsedMs, company }
  *                               → 200 { ok: true, token } | 422 { ok: false, error: 'email' } | 5xx
  *   POST /api/waitlist/profile  { token, role, seniority, urgency }
@@ -21,6 +22,7 @@ interface FirstTouch {
 
 const ATTR_KEY = 'lb_first_touch';
 const JOINED_KEY = 'lb_joined';
+const VISIT_KEY = 'lb_visit_counted';
 const ATTR_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const loadedAt = performance.now();
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,13 +53,19 @@ const store = {
 };
 
 /* ---------- Attribution: first touch wins for 30 days ---------- */
-function captureFirstTouch(): FirstTouch {
+/** UTM and ref tags on the current URL. */
+function tagsFromUrl(): Attribution {
   const params = new URLSearchParams(location.search);
   const attribution: Attribution = {};
   for (const key of ATTRIBUTION_KEYS) {
     const value = params.get(key)?.trim();
     if (value) attribution[key] = value.slice(0, 200);
   }
+  return attribution;
+}
+
+function captureFirstTouch(): FirstTouch {
+  const attribution = tagsFromUrl();
   const current: FirstTouch = {
     attribution,
     referrer: document.referrer.slice(0, 300),
@@ -81,6 +89,39 @@ function captureFirstTouch(): FirstTouch {
 }
 
 const firstTouch = captureFirstTouch();
+
+/* ---------- Visit count: once per browser session, with this link's tags ---------- */
+function countVisit() {
+  if (store.get(sessionStorage, VISIT_KEY)) return;
+  store.set(sessionStorage, VISIT_KEY, '1');
+
+  const attribution = tagsFromUrl();
+  let referrer = '';
+  try {
+    const from = new URL(document.referrer);
+    if (from.host !== location.host) referrer = from.hostname;
+  } catch {
+    /* no referrer */
+  }
+  const payload = JSON.stringify({ attribution, referrer });
+
+  if (import.meta.env.DEV) {
+    console.info('[dev] would count visit', payload);
+    return;
+  }
+  try {
+    const sent = navigator.sendBeacon?.('/api/visit', new Blob([payload], { type: 'application/json' }));
+    if (!sent) {
+      fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(
+        () => {},
+      );
+    }
+  } catch {
+    /* counting must never break the page */
+  }
+}
+
+countVisit();
 
 /* ---------- Email typo hints ---------- */
 const COMMON_DOMAINS = [

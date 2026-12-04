@@ -8,8 +8,17 @@
  * given person is on the list (an employer, for example).
  */
 import type { D1Database, EventContext } from '@cloudflare/workers-types';
-import { ATTRIBUTION_KEYS, EMAIL_RE, FORM_IDS } from '../../../src/data/waitlist';
-import { json, md, notifyDiscord, readBody, sameOrigin, text } from '../../../src/lib/server';
+import { EMAIL_RE, FORM_IDS } from '../../../src/data/waitlist';
+import {
+  attributionFrom,
+  json,
+  md,
+  notifyDiscord,
+  readBody,
+  sameOrigin,
+  text,
+  type Attribution,
+} from '../../../src/lib/server';
 
 interface Env {
   DB?: D1Database;
@@ -54,11 +63,7 @@ export const onRequestPost = async (context: Context): Promise<Response> => {
     return json({ ok: false, error: 'not_configured' }, 500);
   }
 
-  const raw = (body.attribution && typeof body.attribution === 'object' ? body.attribution : {}) as Record<
-    string,
-    unknown
-  >;
-  const attribution = Object.fromEntries(ATTRIBUTION_KEYS.map((k) => [k, text(raw[k], 200) || null]));
+  const attribution = attributionFrom(body.attribution);
   const form = (FORM_IDS as readonly string[]).includes(String(body.form)) ? String(body.form) : 'unknown';
   const referrer = text(body.referrer, 300) || null;
   const landing = text(body.landing, 300) || null;
@@ -111,7 +116,7 @@ function signupMessage(
   total: number,
   email: string,
   form: string,
-  a: Record<string, string | null>,
+  a: Attribution,
   referrer: string | null,
   country: string | null,
 ) {
