@@ -9,7 +9,7 @@ import { OFFER } from '../data/site';
 
 <div class="mcta" data-mobile-cta hidden>
   <p class="mcta-text">{OFFER.short}</p>
-  <a class="btn btn--honey btn--sm" href="#closing-email" data-focus-email="closing">Join the waitlist</a>
+  <a class="btn btn--primary btn--sm" href="#closing-email" data-focus-email="closing">Join the waitlist</a>
 </div>
 
 <style>
@@ -25,11 +25,11 @@ import { OFFER } from '../data/site';
     gap: var(--space-3);
     padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
     border-radius: var(--radius-pill);
-    background: var(--evergreen-900);
-    color: var(--on-dark);
+    background: var(--paper);
+    color: var(--ink);
     box-shadow:
-      0 12px 32px -8px rgba(6, 29, 23, 0.5),
-      inset 0 0 0 1px var(--dark-line);
+      0 0 0 1px var(--line-strong),
+      0 12px 32px -8px rgba(10, 42, 33, 0.35);
     transform: translateY(0);
     transition:
       transform var(--dur-med) var(--ease-out),
@@ -51,9 +51,6 @@ import { OFFER } from '../data/site';
     font-weight: 650;
   }
 
-  .mcta :global(.btn:focus-visible) {
-    outline-color: var(--honey);
-  }
 
   @media (min-width: 48rem) {
     .mcta {

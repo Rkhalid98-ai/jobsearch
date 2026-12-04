@@ -1,42 +1,41 @@
 /*
  * Landed By design tokens and base styles. See docs/design.md for the reasoning.
  *
- * Grounds: evergreen "night" bands (hero, closing) and white / mist "day" sections.
- * One accent: honey, for primary actions on dark grounds and small highlights.
+ * Grounds: light mint bands (header, hero, closing) hold the ask; white and mist sections explain.
+ * One brand green for every primary action and the Landed By column.
+ * Honey is a small warm accent, used only on green.
  * Signal green is semantic only: submitted, done, live.
  */
 :root {
   /* Brand */
-  --evergreen-950: #061d17;
-  --evergreen-900: #0a2a21;
-  --evergreen-800: #0f3a2e;
-  --evergreen-700: #155040;
-  --evergreen-100: #dcebe5;
+  --green-700: #146343; /* hover; links and icons on light grounds */
+  --green-600: #1a7a52; /* primary: buttons, the Landed By column, logo arc */
+  --mint: #e4f3ea; /* band ground: header, hero, closing */
+  --mint-soft: #eef8f2; /* where a band fades out */
   --honey: #f4c463;
   --honey-strong: #eab040;
   --honey-100: #fcf0d2;
 
   /* Neutrals */
   --paper: #ffffff;
-  --mist: #f2f5f3;
-  --line: #dce4e0;
-  --line-strong: #c5d1cb;
+  --mist: #f0f7f3;
+  --line: #d7e5dd;
+  --line-strong: #bcd3c6;
+  /* Edges that identify a control (inputs, chips, outline buttons): 3:1 on white and on mint. */
+  --line-control: #64907a;
   --ink: #13251e;
   --body: #2c3d36;
   --muted: #53645d;
 
-  /* On dark grounds */
-  --on-dark: #ffffff;
-  --on-dark-body: rgba(255, 255, 255, 0.8);
-  --on-dark-muted: rgba(255, 255, 255, 0.66);
-  --dark-line: rgba(255, 255, 255, 0.14);
+  /* On brand green */
+  --on-green: #ffffff;
+  --green-line: rgba(255, 255, 255, 0.18);
 
   /* Semantic */
   --signal: #1f9d5a;
-  --signal-on-dark: #5fdc97;
+  --signal-on-green: #5fdc97;
   --signal-100: #def5e8;
   --danger: #b42318;
-  --danger-on-dark: #ffb4a8;
 
   /* Monogram tints (example dashboard) */
   --tint-pine: #d6e8e0;
@@ -76,7 +75,7 @@
   --radius-pill: 999px; /* buttons and chips */
 
   --shadow-paper: 0 1px 0 rgba(10, 42, 33, 0.04), 0 12px 32px -12px rgba(10, 42, 33, 0.18);
-  --shadow-float: 0 30px 80px -30px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.12);
+  --shadow-float: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(10, 42, 33, 0.3), 0 2px 6px rgba(10, 42, 33, 0.06);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -223,14 +222,9 @@ p {
   line-height: 1.5;
 }
 
-/* Dark "night" bands */
-.night {
-  background: var(--evergreen-900);
-  color: var(--on-dark-body);
-}
-
-.night :is(h1, h2, h3) {
-  color: var(--on-dark);
+/* Mint bands: where the page asks for the signup */
+.band {
+  background: var(--mint);
 }
 
 /* ---------- Buttons ---------- */
@@ -259,28 +253,20 @@ p {
   transform: translateY(1px);
 }
 
-.btn--honey {
-  background: var(--honey);
-  color: var(--evergreen-950);
+/* The one primary action style, used for every "Join the waitlist". */
+.btn--primary {
+  background: var(--green-600);
+  color: var(--on-green);
 }
 
-.btn--honey:hover {
-  background: var(--honey-strong);
-}
-
-.btn--ink {
-  background: var(--evergreen-900);
-  color: var(--on-dark);
-}
-
-.btn--ink:hover {
-  background: var(--evergreen-700);
+.btn--primary:hover {
+  background: var(--green-700);
 }
 
 .btn--ghost {
   background: transparent;
   color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  box-shadow: inset 0 0 0 1.5px var(--line-control);
 }
 
 .btn--ghost:hover {
@@ -301,13 +287,9 @@ p {
 
 /* ---------- Focus ---------- */
 :focus-visible {
-  outline: 3px solid var(--evergreen-700);
+  outline: 3px solid var(--green-600);
   outline-offset: 3px;
   border-radius: 6px;
-}
-
-.night :focus-visible {
-  outline-color: var(--honey);
 }
 
 .btn:focus-visible {
@@ -338,8 +320,8 @@ p {
   top: -4rem;
   z-index: 100;
   padding: var(--space-3) var(--space-4);
-  background: var(--honey);
-  color: var(--evergreen-950);
+  background: var(--green-600);
+  color: var(--on-green);
   font-weight: 650;
   border-radius: var(--radius-pill);
   text-decoration: none;

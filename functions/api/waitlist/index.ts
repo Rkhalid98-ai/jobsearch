@@ -123,7 +123,7 @@ function signupMessage(
     content: `New waitlist signup: **${md(email)}** (${total.toLocaleString('en-US')} on the list)`,
     embeds: [
       {
-        color: 0x0a2a21,
+        color: 0x1a7a52,
         fields: [
           { name: 'Source', value: md(source).slice(0, 1000), inline: false },
           ...(a.ref && campaign ? [{ name: 'Ref', value: md(a.ref), inline: true }] : []),

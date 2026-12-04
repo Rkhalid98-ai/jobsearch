@@ -8,13 +8,16 @@ explains them. Change the CSS, then update this file.
 The product is a person doing careful work on your behalf, with proof. The page should feel like a
 calm, competent firm: not a growth-hack SaaS page, and not a job board. Three ideas carry that:
 
-1. **Night and day.** Evergreen "night" bands (hero, closing call to action) hold the ask. White and
-   mist "day" sections hold the explanation. The visitor always knows where the form is.
+1. **Light, with one clear action.** Pale mint bands (header, hero, closing call to action) hold the
+   ask. White and mist sections hold the explanation. The visitor always knows where the form is.
+   (The first version used dark evergreen bands; it was replaced on 2026-12-04 because it felt
+   heavy.)
 2. **Show the product, not adjectives.** The hero's right side is a working example of the client
    dashboard. The middle of the page shows a complete example application, with the resume changes
    and the proof. Both are labeled "Example", and the companies are fictional.
-3. **One accent.** Honey appears only on the primary button, small highlights and the logo's glide
-   path. If something is honey, it's the thing to click or the thing to notice.
+3. **One action color.** Brand green is the only color used for buttons, so anything solid green
+   is the thing to click (or the Landed By column it's compared against). Honey is a small warm
+   accent and appears only on green: the step 3 number, the rule checkmarks, the favicon's arc.
 
 The logo is a glide path that flattens onto a runway: "landed".
 
@@ -22,13 +25,16 @@ The logo is a glide path that flattens onto a runway: "landed".
 
 | Token | Value | Use |
 |---|---|---|
-| `--evergreen-900` | `#0a2a21` | Night bands, the Landed By column in the comparison, primary dark buttons |
-| `--evergreen-950` / `800` / `700` | `#061d17` / `#0f3a2e` / `#155040` | Depth on dark grounds; `700` for icons and links on light grounds |
-| `--honey` | `#f4c463` | The single accent: primary button on dark, highlights |
-| `--paper` / `--mist` | `#ffffff` / `#f2f5f3` | Day sections; mist alternates so long pages have rhythm |
-| `--ink` / `--body` / `--muted` | `#13251e` / `#2c3d36` / `#53645d` | Headings / body text / secondary text, all AA on paper and mist |
-| `--signal` / `--signal-on-dark` | `#1f9d5a` / `#5fdc97` | Status only: sent, done, live. Never decoration |
-| `--on-dark` / `-body` / `-muted` | white at 100 / 80 / 66% | Text on evergreen |
+| `--mint` / `--mint-soft` | `#e4f3ea` / `#eef8f2` | Bands: header, hero, closing call to action |
+| `--green-600` | `#1a7a52` | Every primary button, the Landed By column, the logo arc, focus rings. White text on it is 5.3:1 |
+| `--green-700` | `#146343` | Button hover; links and small icons on light grounds |
+| `--honey` | `#f4c463` | Small warm accent, only on green (3.3:1: large text and icons only) |
+| `--paper` / `--mist` | `#ffffff` / `#f0f7f3` | Explanation sections; mist alternates so long pages have rhythm |
+| `--ink` / `--body` / `--muted` | `#13251e` / `#2c3d36` / `#53645d` | Headings / body text / secondary text, all AA on paper, mist and mint |
+| `--line` / `--line-strong` | `#d7e5dd` / `#bcd3c6` | Dividers and card edges |
+| `--line-control` | `#64907a` | Edges that identify a control (inputs, chips, outline buttons): 3:1 on white and mint |
+| `--signal` / `--signal-on-green` | `#1f9d5a` / `#5fdc97` | Status only: sent, done, live. Never decoration |
+| `--on-green` | `#ffffff` | Text on brand green |
 
 Contrast is checked with axe-core on every page, phone and desktop, before and after signup.
 
@@ -87,6 +93,6 @@ Spacing follows a 4/8 rhythm (`--space-1` 4px to `--space-8` 64px). Sections use
 - WCAG 2.2 AA, checked with axe-core (0 violations).
 - The comparison table keeps table roles on all screen sizes (CSS subgrid, not `display: contents`).
 - Every form error is announced (`aria-invalid`, `aria-describedby`, live region).
-- Focus is always visible (2px honey or evergreen ring, depending on the ground).
+- Focus is always visible (3px brand-green ring).
 - Tap targets are at least 44px.
 - Grid tracks use `minmax(0, 1fr)` so long words can't widen the page on small phones.

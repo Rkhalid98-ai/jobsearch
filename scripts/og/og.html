@@ -3,18 +3,18 @@
 @font-face{font-family:'HG';src:url('../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px}
-body{position:relative;overflow:hidden;background:#0a2a21;color:#fff;font-family:'HG',sans-serif}
+body{position:relative;overflow:hidden;background:linear-gradient(180deg,#e4f3ea,#eef8f2);color:#13251e;font-family:'HG',sans-serif}
 .glow{position:absolute;left:-10%;right:-10%;bottom:-420px;height:640px;border-radius:50%;
- background:radial-gradient(closest-side,rgba(244,196,99,.30),rgba(244,196,99,.10) 55%,rgba(244,196,99,0) 100%)}
-.horizon{position:absolute;left:0;right:0;bottom:118px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.18) 30%,rgba(255,255,255,.18) 70%,rgba(255,255,255,0))}
+ background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,.4) 55%,rgba(255,255,255,0) 100%)}
+.horizon{position:absolute;left:0;right:0;bottom:118px;height:1px;background:linear-gradient(90deg,rgba(19,37,30,0),rgba(19,37,30,.10) 30%,rgba(19,37,30,.10) 70%,rgba(19,37,30,0))}
 .wrap{position:absolute;inset:64px 72px 56px 72px;display:grid;grid-template-columns:1fr 372px;gap:56px}
 .logo{display:flex;align-items:center;gap:12px;font-family:'NR';font-weight:600;font-size:34px;letter-spacing:-.02em}
 h1{margin-top:44px;font-family:'NR';font-weight:500;font-size:64px;line-height:1.04;letter-spacing:-.025em}
-h1 em{font-style:normal;color:#f4c463}
-.sub{margin-top:22px;font-size:25px;line-height:1.4;color:rgba(255,255,255,.8);max-width:600px}
-.pill{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;background:#f4c463;color:#13251e;font-weight:700;font-size:24px}
-.pill span{font-weight:500;color:#2c3d36}
-.card{align-self:center;margin-top:8px;background:#fff;color:#13251e;border-radius:22px;padding:26px 26px 18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+h1 em{font-style:normal;color:#1a7a52}
+.sub{margin-top:22px;font-size:25px;line-height:1.4;color:#2c3d36;max-width:600px}
+.pill{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;background:#1a7a52;color:#fff;font-weight:700;font-size:24px}
+.pill span{font-weight:500;color:rgba(255,255,255,.88)}
+.card{align-self:center;margin-top:8px;background:#fff;color:#13251e;border-radius:22px;padding:26px 26px 18px;box-shadow:0 0 0 1px #d7e5dd,0 30px 60px -30px rgba(10,42,33,.3)}
 .card-head{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid #dce4e0}
 .count{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .pres{margin-top:4px;font-size:16px;color:#53645d;display:flex;align-items:center;gap:8px}
@@ -28,12 +28,12 @@ li:last-child{border-bottom:0}
 .ok{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:#176b40;background:#def5e8;padding:5px 10px;border-radius:999px}
 .left{position:relative}
 .card{position:relative}
-.tag{position:absolute;top:-30px;right:4px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.tag{position:absolute;top:-30px;right:4px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#53645d}
 </style></head><body>
 <div class="glow"></div><div class="horizon"></div>
 <div class="wrap">
  <div class="left">
-  <div class="logo"><svg viewBox="0 0 32 32" width="40" height="40"><path d="M4.5 25.5h23" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M4.5 6.5c6.5 0 8 19 14.5 19" fill="none" stroke="#f4c463" stroke-width="3" stroke-linecap="round"/></svg>Landed By</div>
+  <div class="logo"><svg viewBox="0 0 32 32" width="40" height="40"><path d="M4.5 25.5h23" fill="none" stroke="#13251e" stroke-width="3" stroke-linecap="round"/><path d="M4.5 6.5c6.5 0 8 19 14.5 19" fill="none" stroke="#1a7a52" stroke-width="3" stroke-linecap="round"/></svg>Landed By</div>
   <h1>A real expert applies to jobs for you, <em>every business day.</em></h1>
   <p class="sub">10 to 20 applications a day, each with a resume and cover letter written for that job.</p>
   <div class="pill">Join the waitlist <span>· First month 50% off</span></div>

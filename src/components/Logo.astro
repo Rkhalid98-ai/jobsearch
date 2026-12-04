@@ -1,16 +1,17 @@
 ---
 /**
  * The mark is a glide path that flattens onto a runway: "landed".
- * The arc uses honey on dark grounds and evergreen on light ones.
+ * The arc is brand green on light grounds and honey on brand green.
  */
 interface Props {
-  tone?: 'dark' | 'light';
+  /** The ground the logo sits on. */
+  ground?: 'light' | 'green';
   class?: string;
 }
-const { tone = 'dark', class: className } = Astro.props;
+const { ground = 'light', class: className } = Astro.props;
 ---
 
-<span class:list={['logo', `logo--${tone}`, className]}>
+<span class:list={['logo', `logo--${ground}`, className]}>
   <svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
     <path class="logo-runway" d="M4.5 25.5h23" fill="none" stroke-width="3" stroke-linecap="round"></path>
     <path class="logo-arc" d="M4.5 6.5c6.5 0 8 19 14.5 19" fill="none" stroke-width="3" stroke-linecap="round"></path>
@@ -30,27 +31,27 @@ const { tone = 'dark', class: className } = Astro.props;
     line-height: 1;
   }
 
-  .logo--dark {
-    color: var(--on-dark);
-  }
-
-  .logo--dark .logo-arc {
-    stroke: var(--honey);
-  }
-
-  .logo--dark .logo-runway {
-    stroke: var(--on-dark);
-  }
-
   .logo--light {
     color: var(--ink);
   }
 
-  .logo--light .logo-arc {
-    stroke: var(--evergreen-700);
-  }
-
   .logo--light .logo-runway {
     stroke: var(--ink);
+  }
+
+  .logo--light .logo-arc {
+    stroke: var(--green-600);
+  }
+
+  .logo--green {
+    color: var(--on-green);
+  }
+
+  .logo--green .logo-runway {
+    stroke: var(--on-green);
+  }
+
+  .logo--green .logo-arc {
+    stroke: var(--honey);
   }
 </style>

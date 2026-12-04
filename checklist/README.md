@@ -40,4 +40,5 @@ members their first month at half price.
 - **Prices shown:** Starter $299 (10/day), Pro $399 (15/day), Elite $499 (20/day), business days.
   Pro and Elite are still to be confirmed (plan §16.1).
 - **Hosting:** Cloudflare Pages + Pages Functions + D1, same setup as clearpathcars.
-- **Design:** evergreen and honey, Newsreader and Hanken Grotesk. See `docs/design.md`.
+- **Design:** light mint bands with one brand green for every button (changed from dark evergreen on
+  2026-12-04: it felt heavy). Newsreader and Hanken Grotesk. See `docs/design.md`.

@@ -3,7 +3,7 @@
  * Waitlist signup: one field to join, then an optional "help us prepare" step.
  * Behavior lives in src/scripts/waitlist.ts. Without JavaScript the form posts
  * straight to /api/waitlist, which redirects to /thanks/.
- * Both placements sit on evergreen "night" grounds.
+ * Both placements sit on mint bands (`.band`).
  */
 import Icon from './Icon.astro';
 import { OFFER } from '../data/site';
@@ -40,7 +40,7 @@ const f = (name: string) => `${id}-${name}`;
         placeholder="you@example.com"
         aria-describedby={`${f('error')} ${f('note')}`}
       />
-      <button class="btn btn--honey wl-submit" type="submit">
+      <button class="btn btn--primary wl-submit" type="submit">
         <span class="wl-spinner" aria-hidden="true"></span>
         <span class="wl-submit-text">{buttonText}</span>
       </button>
@@ -126,7 +126,7 @@ const f = (name: string) => `${id}-${name}`;
       </div>
 
       <div class="wl-profile-actions">
-        <button class="btn btn--honey btn--sm wl-submit" type="submit">
+        <button class="btn btn--primary btn--sm wl-submit" type="submit">
           <span class="wl-spinner" aria-hidden="true"></span>
           <span class="wl-submit-text">Save answers</span>
         </button>
@@ -136,7 +136,7 @@ const f = (name: string) => `${id}-${name}`;
 
     <div class="wl-thanks" hidden tabindex="-1" data-thanks>
       <p>Thanks. That helps us plan the first searches.</p>
-      <button class="btn btn--ghost-dark btn--sm" type="button" data-share>
+      <button class="btn btn--ghost btn--sm" type="button" data-share>
         <Icon name="share" size={18} />
         <span data-share-text>Share with a friend who’s job hunting</span>
       </button>
@@ -156,7 +156,7 @@ const f = (name: string) => `${id}-${name}`;
     margin-bottom: var(--space-2);
     font-size: var(--text-small);
     font-weight: 600;
-    color: var(--on-dark);
+    color: var(--ink);
   }
 
   .wl-row {
@@ -171,12 +171,14 @@ const f = (name: string) => `${id}-${name}`;
       padding: 6px;
       background: var(--paper);
       border-radius: var(--radius-pill);
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 0 0 1px var(--line-control),
+        0 14px 30px -20px rgba(10, 42, 33, 0.35);
       transition: box-shadow var(--dur-fast) ease;
     }
 
     .wl-row:focus-within {
-      box-shadow: 0 0 0 3px var(--honey);
+      box-shadow: 0 0 0 3px var(--green-600);
     }
 
     .wl-row .wl-input {
@@ -195,7 +197,7 @@ const f = (name: string) => `${id}-${name}`;
     width: 100%;
     min-height: 3.5rem;
     padding: 0 1.125rem;
-    border: 1.5px solid transparent;
+    border: 1.5px solid var(--line-control);
     border-radius: var(--radius-ui);
     background: var(--paper);
     color: var(--ink);
@@ -207,7 +209,7 @@ const f = (name: string) => `${id}-${name}`;
   }
 
   .wl-input:focus-visible {
-    outline: 3px solid var(--honey);
+    outline: 3px solid var(--green-600);
     outline-offset: 1px;
   }
 
@@ -251,7 +253,7 @@ const f = (name: string) => `${id}-${name}`;
     align-items: flex-start;
     gap: var(--space-2);
     margin-top: var(--space-3);
-    color: var(--danger-on-dark);
+    color: var(--danger);
     font-size: var(--text-small);
     font-weight: 550;
   }
@@ -269,7 +271,7 @@ const f = (name: string) => `${id}-${name}`;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--honey);
+    color: var(--green-700);
     font-weight: 650;
     text-decoration: underline;
     text-underline-offset: 0.18em;
@@ -281,7 +283,7 @@ const f = (name: string) => `${id}-${name}`;
     align-items: flex-start;
     gap: var(--space-2);
     margin-top: var(--space-4);
-    color: var(--on-dark-body);
+    color: var(--body);
     font-size: var(--text-small);
     line-height: 1.45;
   }
@@ -289,22 +291,22 @@ const f = (name: string) => `${id}-${name}`;
   .wl-note :global(.icon) {
     flex: none;
     margin-top: 0.05em;
-    color: var(--honey);
+    color: var(--green-600);
   }
 
   .wl-privacy {
     margin-top: var(--space-2);
     padding-left: calc(18px + var(--space-2));
     font-size: var(--text-micro);
-    color: var(--on-dark-muted);
+    color: var(--muted);
   }
 
   .wl-privacy a {
-    color: var(--on-dark-body);
+    color: var(--body);
   }
 
   .wl-privacy a:hover {
-    color: var(--on-dark);
+    color: var(--ink);
   }
 
   .wl-hp {
@@ -319,8 +321,10 @@ const f = (name: string) => `${id}-${name}`;
   .wl-done {
     padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
     border-radius: var(--radius-panel);
-    background: var(--evergreen-800);
-    box-shadow: inset 0 0 0 1px var(--dark-line);
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 24px 48px -28px rgba(10, 42, 33, 0.3);
     animation: wl-in var(--dur-med) var(--ease-out);
   }
 
@@ -344,7 +348,7 @@ const f = (name: string) => `${id}-${name}`;
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.015em;
-    color: var(--on-dark);
+    color: var(--ink);
   }
 
   .wl-done-badge {
@@ -354,17 +358,17 @@ const f = (name: string) => `${id}-${name}`;
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: var(--signal-on-dark);
-    color: var(--evergreen-950);
+    background: var(--signal);
+    color: var(--on-green);
   }
 
   .wl-done-text {
     margin-top: var(--space-3);
-    color: var(--on-dark-body);
+    color: var(--body);
   }
 
   .wl-done-text strong {
-    color: var(--on-dark);
+    color: var(--ink);
     font-weight: 600;
     word-break: break-all;
   }
@@ -374,11 +378,11 @@ const f = (name: string) => `${id}-${name}`;
     gap: var(--space-5);
     margin-top: var(--space-5);
     padding-top: var(--space-5);
-    border-top: 1px solid var(--dark-line);
+    border-top: 1px solid var(--line);
   }
 
   .wl-profile-intro {
-    color: var(--on-dark);
+    color: var(--ink);
     font-weight: 600;
   }
 
@@ -419,27 +423,28 @@ const f = (name: string) => `${id}-${name}`;
     min-height: 2.75rem;
     padding: 0 1rem;
     border-radius: var(--radius-pill);
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
-    color: var(--on-dark);
+    box-shadow: inset 0 0 0 1.5px var(--line-control);
+    color: var(--ink);
     font-size: var(--text-small);
     font-weight: 550;
     transition:
       background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
       box-shadow var(--dur-fast) ease;
   }
 
   .wl-chip:hover span {
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
   }
 
   .wl-chip input:checked + span {
-    background: var(--honey);
-    color: var(--evergreen-950);
+    background: var(--green-600);
+    color: var(--on-green);
     box-shadow: none;
   }
 
   .wl-chip input:focus-visible + span {
-    outline: 3px solid var(--honey);
+    outline: 3px solid var(--green-600);
     outline-offset: 2px;
   }
 
@@ -454,7 +459,7 @@ const f = (name: string) => `${id}-${name}`;
     padding: 0 var(--space-2);
     border: 0;
     background: none;
-    color: var(--on-dark-body);
+    color: var(--body);
     font-weight: 550;
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -462,7 +467,7 @@ const f = (name: string) => `${id}-${name}`;
   }
 
   .wl-skip:hover {
-    color: var(--on-dark);
+    color: var(--ink);
   }
 
   .wl-thanks {
@@ -471,8 +476,8 @@ const f = (name: string) => `${id}-${name}`;
     gap: var(--space-4);
     margin-top: var(--space-5);
     padding-top: var(--space-5);
-    border-top: 1px solid var(--dark-line);
-    color: var(--on-dark);
+    border-top: 1px solid var(--line);
+    color: var(--ink);
   }
 
   .wl-thanks[hidden] {
@@ -483,13 +488,4 @@ const f = (name: string) => `${id}-${name}`;
     outline: none;
   }
 
-  :global(.btn--ghost-dark) {
-    background: transparent;
-    color: var(--on-dark);
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
-  }
-
-  :global(.btn--ghost-dark:hover) {
-    box-shadow: inset 0 0 0 1.5px var(--on-dark);
-  }
 </style>

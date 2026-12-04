@@ -113,7 +113,7 @@ const ROWS: [string, string, string, string][] = [
     color: var(--signal);
   }
 
-  /* Wider screens: a real grid, with the Landed By column as one evergreen band. */
+  /* Wider screens: a real grid, with the Landed By column as one brand-green band. */
   @media (min-width: 52rem) {
     .compare {
       gap: 0;
@@ -162,20 +162,20 @@ const ROWS: [string, string, string, string][] = [
     .compare-cell.is-us {
       order: 0;
       margin: 0;
-      background: var(--evergreen-900);
-      color: var(--on-dark);
-      border-top-color: var(--dark-line);
+      background: var(--green-600);
+      color: var(--on-green);
+      border-top-color: var(--green-line);
     }
 
     .compare-cell :global(.icon) {
       margin-top: 0.2em;
       align-self: flex-start;
-      color: var(--signal-on-dark);
+      color: var(--signal-on-green);
     }
 
     .compare-col.is-us {
-      background: var(--evergreen-900);
-      color: var(--on-dark);
+      background: var(--green-600);
+      color: var(--on-green);
       border-radius: var(--radius-ui) var(--radius-ui) 0 0;
       font-family: var(--font-display);
       font-size: 1.375rem;
