@@ -1,0 +1,190 @@
+---
+import Icon from './Icon.astro';
+
+const COLUMNS = ['Applying yourself', 'Auto-apply tools', 'Landed By'];
+const ROWS: [string, string, string, string][] = [
+  ['Who picks the jobs', 'You, after work', 'Keyword matching', 'A Specialist who knows your search'],
+  ['Resume', 'Often the same one', 'The same one, every time', 'Tailored to each job'],
+  ['Cover letter', 'If there’s time', 'Generic, or none', 'Written for each job'],
+  ['What you can see', 'Your own spreadsheet', 'A number', 'Every document sent, with proof'],
+  ['Your time each week', 'Hours', 'Minutes', 'Minutes'],
+];
+---
+
+<section class="section" aria-labelledby="compare-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="compare-title">More applications isn’t the point. Better ones are.</h2>
+      <p>
+        Auto-apply tools send one resume to as many jobs as they can. Doing it well yourself takes evenings you don’t
+        have. We do it well, for you.
+      </p>
+    </div>
+
+    <div class="compare" role="table" aria-label="How Landed By compares">
+      <div class="compare-row compare-row--head" role="row">
+        <span class="compare-corner" role="columnheader"><span class="visually-hidden">Question</span></span>
+        {
+          COLUMNS.map((c, i) => (
+            <span class:list={['compare-col', { 'is-us': i === 2 }]} role="columnheader">
+              {c}
+            </span>
+          ))
+        }
+      </div>
+      {
+        ROWS.map(([label, ...cells]) => (
+          <div class="compare-row" role="row">
+            <span class="compare-label" role="rowheader">
+              {label}
+            </span>
+            {cells.map((cell, i) => (
+              <span class:list={['compare-cell', { 'is-us': i === 2 }]} role="cell" data-label={COLUMNS[i]}>
+                {i === 2 && <Icon name="check" size={18} />}
+                <span>{cell}</span>
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .compare-row {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border-radius: var(--radius-ui);
+    background: var(--mist);
+  }
+
+  /* Phones: each question becomes a block, Landed By's answer first; no header row. */
+  .compare-row.compare-row--head {
+    display: none;
+  }
+
+  .compare-label {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .compare-cell {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .compare-cell::before {
+    content: attr(data-label) ': ';
+    flex: none;
+    font-weight: 600;
+    color: var(--body);
+  }
+
+  .compare-cell.is-us {
+    order: -1;
+    margin-bottom: var(--space-1);
+    color: var(--ink);
+    font-size: var(--text-body);
+    font-weight: 650;
+  }
+
+  .compare-cell.is-us::before {
+    content: none;
+  }
+
+  .compare-label {
+    order: -2;
+  }
+
+  .compare-cell :global(.icon) {
+    flex: none;
+    align-self: center;
+    color: var(--signal);
+  }
+
+  /* Wider screens: a real grid, with the Landed By column as one brand-green band. */
+  @media (min-width: 52rem) {
+    .compare {
+      gap: 0;
+      grid-template-columns: minmax(10rem, 1fr) repeat(3, minmax(0, 1.15fr));
+    }
+
+    /* subgrid, not display: contents, so rows keep their table roles for screen readers. */
+    .compare-row,
+    .compare-row.compare-row--head {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      gap: 0;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .compare-row > * {
+      padding: var(--space-5) var(--space-5);
+      border-top: 1px solid var(--line);
+    }
+
+    .compare-row--head > * {
+      border-top: 0;
+      padding-top: var(--space-5);
+      padding-bottom: var(--space-4);
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .compare-label {
+      order: 0;
+    }
+
+    .compare-cell {
+      order: 0;
+      align-items: flex-start;
+      font-size: var(--text-body);
+    }
+
+    .compare-cell::before {
+      content: none;
+    }
+
+    .compare-cell.is-us {
+      order: 0;
+      margin: 0;
+      background: var(--green-600);
+      color: var(--on-green);
+      border-top-color: var(--green-line);
+    }
+
+    .compare-cell :global(.icon) {
+      margin-top: 0.2em;
+      align-self: flex-start;
+      color: var(--signal-on-green);
+    }
+
+    .compare-col.is-us {
+      background: var(--green-600);
+      color: var(--on-green);
+      border-radius: var(--radius-ui) var(--radius-ui) 0 0;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .compare-row:last-child .compare-cell.is-us {
+      border-radius: 0 0 var(--radius-ui) var(--radius-ui);
+    }
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+/** Shown when the waitlist form is sent without JavaScript. */
+import Simple from '../layouts/Simple.astro';
+import { OFFER } from '../data/site';
+---
+
+<Simple title="You’re on the list | Landed By" description="You’re on the Landed By waitlist." noindex>
+  <h1>You’re on the list.</h1>
+  <p>
+    We’ll email you when founding spots open. Your first month will be {OFFER.firstMonthDiscount}% off, and there’s
+    nothing to pay until you decide to start.
+  </p>
+  <p><a class="btn btn--primary" href="/">Back to the home page</a></p>
+</Simple>

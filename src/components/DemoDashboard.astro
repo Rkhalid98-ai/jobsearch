@@ -1,0 +1,419 @@
+---
+/**
+ * Example client dashboard (plan §5.2): today's progress ring, the Specialist's
+ * live status, and applications arriving. Animated by src/scripts/feed.ts.
+ * Without JavaScript, or with reduced motion, it shows a still, readable state.
+ */
+import Icon from './Icon.astro';
+import { DEMO_CLIENT, DEMO_FEED, type DemoApplication } from '../data/demo';
+
+const { specialist, dailyTarget, startCount } = DEMO_CLIENT;
+const visible = DEMO_FEED.slice(0, startCount).reverse();
+const pending = DEMO_FEED.slice(startCount, dailyTarget);
+const monogram = (name: string) =>
+  name
+    .replace(/[^A-Za-z ]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('');
+
+const R = 26;
+const C = 2 * Math.PI * R;
+const offset = (n: number) => C * (1 - n / dailyTarget);
+---
+
+<figure class="demo" data-demo data-target={dailyTarget} data-specialist={specialist}>
+  <div class="demo-frame">
+    <div class="demo-head">
+      <p class="demo-title">Today</p>
+      <p class="demo-day">Tuesday, December 8</p>
+    </div>
+
+    <div class="demo-summary">
+      <svg class="demo-ring" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+        <circle cx="32" cy="32" r={R} class="demo-ring-track"></circle>
+        <circle
+          cx="32"
+          cy="32"
+          r={R}
+          class="demo-ring-fill"
+          stroke-dasharray={C.toFixed(2)}
+          stroke-dashoffset={offset(startCount).toFixed(2)}
+          data-ring
+          data-circumference={C.toFixed(2)}></circle>
+      </svg>
+      <div class="demo-summary-text">
+        <p class="demo-count num">
+          <span data-count>{startCount}</span> of {dailyTarget} submitted today
+        </p>
+        <p class="demo-presence">
+          <span class="demo-avatar" aria-hidden="true">{specialist[0]}</span>
+          <span class="demo-live" aria-hidden="true"></span>
+          <span data-presence>{specialist} is applying for you now</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="demo-feed-wrap">
+      <ol class="demo-feed" role="list" data-feed>
+        {
+          visible.map((app: DemoApplication) => (
+            <li class="demo-item">
+              <span class={`demo-mono tint-${app.tint}`} aria-hidden="true">
+                {monogram(app.company)}
+              </span>
+              <div class="demo-item-main">
+                <p class="demo-role">{app.role}</p>
+                <p class="demo-meta">
+                  {app.company}, {app.place}
+                </p>
+                <p class="demo-docs">
+                  <span>
+                    <Icon name="doc" size={14} />
+                    Resume
+                  </span>
+                  <span>
+                    <Icon name="letter" size={14} />
+                    Cover letter
+                  </span>
+                  <span>
+                    <Icon name="proof" size={14} />
+                    Proof
+                  </span>
+                </p>
+              </div>
+              <div class="demo-item-side">
+                <span class="demo-status">
+                  <Icon name="check" size={14} />
+                  Sent
+                </span>
+                <span class="demo-time num">{app.time}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      {
+        pending.map((app: DemoApplication) => (
+          <template data-pending>
+            <li class="demo-item">
+              <span class={`demo-mono tint-${app.tint}`} aria-hidden="true">
+                {monogram(app.company)}
+              </span>
+              <div class="demo-item-main">
+                <p class="demo-role">{app.role}</p>
+                <p class="demo-meta">
+                  {app.company}, {app.place}
+                </p>
+                <p class="demo-docs">
+                  <span>
+                    <Icon name="doc" size={14} />
+                    Resume
+                  </span>
+                  <span>
+                    <Icon name="letter" size={14} />
+                    Cover letter
+                  </span>
+                  <span>
+                    <Icon name="proof" size={14} />
+                    Proof
+                  </span>
+                </p>
+              </div>
+              <div class="demo-item-side">
+                <span class="demo-status">
+                  <Icon name="check" size={14} />
+                  Sent
+                </span>
+                <span class="demo-time num">{app.time}</span>
+              </div>
+            </li>
+          </template>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption class="demo-caption">Example dashboard. Companies shown are fictional.</figcaption>
+</figure>
+
+<script>
+  import { startFeed } from '../scripts/feed';
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach(startFeed);
+</script>
+
+<style>
+  .demo {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .demo-frame {
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    color: var(--body);
+    box-shadow: var(--shadow-float);
+  }
+
+  .demo-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5) 0;
+  }
+
+  .demo-title {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .demo-day {
+    font-size: var(--text-micro);
+    color: var(--muted);
+  }
+
+  .demo-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .demo-ring {
+    flex: none;
+    transform: rotate(-90deg);
+  }
+
+  .demo-ring circle {
+    fill: none;
+    stroke-width: 6;
+  }
+
+  .demo-ring-track {
+    stroke: var(--mist);
+  }
+
+  .demo-ring-fill {
+    stroke: var(--green-700);
+    stroke-linecap: round;
+    transition:
+      stroke-dashoffset 700ms var(--ease-out),
+      stroke 300ms ease;
+  }
+
+  [data-done] .demo-ring-fill {
+    stroke: var(--signal);
+  }
+
+  .demo-count {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .demo-presence {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: 0.375rem;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .demo-avatar {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--green-600);
+    color: var(--on-green);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .demo-live {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--signal);
+  }
+
+  .demo-live::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--signal);
+    animation: demo-pulse 1.8s ease-out infinite;
+  }
+
+  [data-done] .demo-live::after,
+  [data-paused] .demo-live::after {
+    animation: none;
+  }
+
+  @keyframes demo-pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    to {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  .demo-feed-wrap {
+    position: relative;
+    height: 19rem;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 75%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  }
+
+  .demo-feed {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-2) 0;
+    will-change: transform;
+  }
+
+  .demo-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .demo-item + .demo-item {
+    border-top: 1px solid var(--line);
+  }
+
+  /* A new row arrives tinted green, then fades to white. */
+  .demo-item.is-new {
+    animation: demo-enter 520ms var(--ease-out) both;
+    background-color: var(--signal-100);
+    transition: background-color 1.6s ease 1.2s;
+  }
+
+  .demo-item.is-new.is-settled {
+    background-color: transparent;
+  }
+
+  @keyframes demo-enter {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .demo-mono {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .tint-pine {
+    background: var(--tint-pine);
+  }
+  .tint-honey {
+    background: var(--tint-honey);
+  }
+  .tint-sky {
+    background: var(--tint-sky);
+  }
+  .tint-clay {
+    background: var(--tint-clay);
+  }
+  .tint-sage {
+    background: var(--tint-sage);
+  }
+
+  .demo-role {
+    font-size: var(--text-small);
+    font-weight: 650;
+    color: var(--ink);
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .demo-meta {
+    margin-top: 0.125rem;
+    font-size: var(--text-micro);
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .demo-docs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 550;
+    color: var(--body);
+  }
+
+  .demo-docs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .demo-docs :global(.icon) {
+    color: var(--signal);
+  }
+
+  .demo-item-side {
+    display: grid;
+    justify-items: end;
+    gap: 0.25rem;
+  }
+
+  .demo-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem 0.125rem 0.375rem;
+    border-radius: var(--radius-pill);
+    background: var(--signal-100);
+    color: #146c3e;
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .demo-time {
+    font-size: var(--text-micro);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .demo-caption {
+    margin-top: var(--space-3);
+    text-align: center;
+    font-size: var(--text-micro);
+    color: var(--muted);
+  }
+
+  @media (max-width: 22rem) {
+    .demo-docs span:nth-child(2) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import { FAQ } from '../data/faq';
+import Icon from './Icon.astro';
+---
+
+<section class="section" aria-labelledby="faq-title" id="faq">
+  <div class="container faq-grid">
+    <div class="faq-head">
+      <h2 id="faq-title">Questions, answered.</h2>
+    </div>
+    <div class="faq-list">
+      {
+        FAQ.map((item, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary>
+              <span>{item.q}</span>
+              <Icon name="plus" size={20} class="faq-toggle" />
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 62rem) {
+    .faq-grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    .faq-head {
+      position: sticky;
+      top: var(--space-7);
+    }
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 3.5rem;
+    padding: var(--space-4) 0;
+    font-size: 1.125rem;
+    font-weight: 650;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover {
+    color: var(--green-700);
+  }
+
+  .faq-item :global(.faq-toggle) {
+    flex: none;
+    color: var(--green-700);
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+
+  .faq-item[open] :global(.faq-toggle) {
+    transform: rotate(45deg);
+  }
+
+  .faq-item p {
+    max-width: 38em;
+    padding-bottom: var(--space-5);
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,123 @@
+---
+import Icon from './Icon.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import DemoDashboard from './DemoDashboard.astro';
+---
+
+<section class="hero band" aria-labelledby="hero-title">
+  <div class="hero-grid container">
+    <div class="hero-copy">
+      <p class="hero-status">
+        <span class="hero-status-dot" aria-hidden="true"></span>
+        Early access opens soon
+      </p>
+      <h1 id="hero-title">A real expert applies to jobs for you, every business day.</h1>
+      <p class="lead hero-lead">
+        10 to 20 applications a day, each with a resume and cover letter written for that job. You see every one in
+        your dashboard, with proof it was sent.
+      </p>
+      <WaitlistForm id="hero" />
+      <ul class="hero-points" role="list">
+        <li><Icon name="user" size={18} />A real person, not a bot</li>
+        <li><Icon name="proof" size={18} />Never invents experience</li>
+        <li><Icon name="repeat" size={18} />Cancel anytime</li>
+      </ul>
+    </div>
+
+    <div class="hero-demo">
+      <DemoDashboard />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: clamp(4rem, 3rem + 5vw, 7rem);
+    /* A soft horizon of light behind the dashboard. */
+    background:
+      radial-gradient(60rem 28rem at 85% 110%, rgba(255, 255, 255, 0.85), transparent 70%),
+      linear-gradient(180deg, var(--mint), var(--mint-soft));
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(3rem, 2rem + 4vw, 4.5rem);
+    padding-top: clamp(0.5rem, -1rem + 6vw, 4.5rem);
+  }
+
+  @media (min-width: 62rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+    }
+  }
+
+  .hero-copy {
+    display: grid;
+    justify-items: start;
+  }
+
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    padding: 0.3125rem 0.875rem 0.3125rem 0.75rem;
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    color: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 550;
+  }
+
+  .hero-status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--green-600);
+  }
+
+  .hero h1 {
+    max-width: 13em;
+  }
+
+  .hero-lead {
+    margin-top: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    margin-bottom: clamp(1.25rem, 1rem + 1.25vw, 2.5rem);
+    color: var(--body);
+    max-width: 31em;
+  }
+
+  .hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-5);
+    color: var(--body);
+    font-size: var(--text-small);
+  }
+
+  .hero-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .hero-points :global(.icon) {
+    color: var(--green-600);
+  }
+
+  /* 320px-wide phones: keep the signup button above the fold. */
+  @media (max-width: 22.5rem) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+    }
+  }
+</style>

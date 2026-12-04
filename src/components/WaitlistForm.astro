@@ -1,0 +1,491 @@
+---
+/**
+ * Waitlist signup: one field to join, then an optional "help us prepare" step.
+ * Behavior lives in src/scripts/waitlist.ts. Without JavaScript the form posts
+ * straight to /api/waitlist, which redirects to /thanks/.
+ * Both placements sit on mint bands (`.band`).
+ */
+import Icon from './Icon.astro';
+import { OFFER } from '../data/site';
+import { SENIORITY, URGENCY, type FormId } from '../data/waitlist';
+
+interface Props {
+  id: FormId;
+  /** Visible label for the email field. */
+  label?: string;
+  buttonText?: string;
+}
+
+const { id, label = 'Email address', buttonText = 'Join the waitlist' } = Astro.props;
+const f = (name: string) => `${id}-${name}`;
+---
+
+<div class="wl" data-waitlist={id}>
+  <form class="wl-join" action="/api/waitlist" method="post" data-join>
+    <input type="hidden" name="form" value={id} />
+    <label class="wl-label" for={f('email')}>{label}</label>
+    <div class="wl-row">
+      <input
+        class="wl-input"
+        id={f('email')}
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        required
+        maxlength="254"
+        placeholder="you@example.com"
+        aria-describedby={`${f('error')} ${f('note')}`}
+      />
+      <button class="btn btn--primary wl-submit" type="submit">
+        <span class="wl-spinner" aria-hidden="true"></span>
+        <span class="wl-submit-text">{buttonText}</span>
+      </button>
+    </div>
+    <!-- The live region stays in the DOM so screen readers announce errors as they appear. -->
+    <div aria-live="polite">
+      <p class="wl-error" id={f('error')} hidden>
+        <Icon name="x" size={16} />
+        <span data-error-text></span>
+      </p>
+    </div>
+    <p class="wl-note" id={f('note')}>
+      <Icon name="ticket" size={18} />
+      <span>{OFFER.formNote}</span>
+    </p>
+    <p class="wl-privacy">We’ll only email you about Landed By. <a href="/privacy/">Privacy policy</a></p>
+    <!-- Bots fill every field; people never see this one. -->
+    <div class="wl-hp" aria-hidden="true">
+      <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+    </div>
+  </form>
+
+  <div class="wl-done" hidden tabindex="-1" data-done>
+    <p class="wl-done-title">
+      <span class="wl-done-badge"><Icon name="check" size={18} /></span>
+      You’re on the list.
+    </p>
+    <p class="wl-done-text">
+      We’ll email <strong data-email-echo></strong> when founding spots open. Your first month will be {
+        OFFER.firstMonthDiscount
+      }% off.
+    </p>
+
+    <form class="wl-profile" novalidate data-profile>
+      <p class="wl-profile-intro">Optional: help us plan your search. It takes 20 seconds.</p>
+
+      <label class="wl-field" for={f('role')}>
+        <span class="wl-field-label">What role are you targeting?</span>
+        <input
+          class="wl-input wl-input--quiet"
+          id={f('role')}
+          name="role"
+          type="text"
+          maxlength="80"
+          autocomplete="organization-title"
+          placeholder="For example, marketing manager"
+        />
+      </label>
+
+      <fieldset class="wl-field">
+        <legend class="wl-field-label">Level</legend>
+        <div class="wl-chips">
+          {
+            SENIORITY.map((o) => (
+              <label class="wl-chip">
+                <input type="radio" name="seniority" value={o.value} />
+                <span>{o.label}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="wl-field">
+        <legend class="wl-field-label">When do you need a new job?</legend>
+        <div class="wl-chips">
+          {
+            URGENCY.map((o) => (
+              <label class="wl-chip">
+                <input type="radio" name="urgency" value={o.value} />
+                <span>{o.label}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div aria-live="polite">
+        <p class="wl-error" hidden data-profile-error>
+          <Icon name="x" size={16} />
+          <span data-error-text></span>
+        </p>
+      </div>
+
+      <div class="wl-profile-actions">
+        <button class="btn btn--primary btn--sm wl-submit" type="submit">
+          <span class="wl-spinner" aria-hidden="true"></span>
+          <span class="wl-submit-text">Save answers</span>
+        </button>
+        <button class="wl-skip" type="button" data-skip>Skip</button>
+      </div>
+    </form>
+
+    <div class="wl-thanks" hidden tabindex="-1" data-thanks>
+      <p>Thanks. That helps us plan the first searches.</p>
+      <button class="btn btn--ghost btn--sm" type="button" data-share>
+        <Icon name="share" size={18} />
+        <span data-share-text>Share with a friend who’s job hunting</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wl {
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  .wl-label,
+  .wl-field-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .wl-row {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 34rem) {
+    .wl-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-2);
+      padding: 6px;
+      background: var(--paper);
+      border-radius: var(--radius-pill);
+      box-shadow:
+        0 0 0 1px var(--line-control),
+        0 14px 30px -20px rgba(10, 42, 33, 0.35);
+      transition: box-shadow var(--dur-fast) ease;
+    }
+
+    .wl-row:focus-within {
+      box-shadow: 0 0 0 3px var(--green-600);
+    }
+
+    .wl-row .wl-input {
+      border: 0;
+      min-height: 3.25rem;
+      padding-inline: 1.25rem 0.5rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .wl-row .wl-input:focus-visible {
+      outline: none;
+    }
+  }
+
+  .wl-input {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0 1.125rem;
+    border: 1.5px solid var(--line-control);
+    border-radius: var(--radius-ui);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.0625rem; /* 17px: no iOS zoom on focus */
+  }
+
+  .wl-input::placeholder {
+    color: #7b8a84;
+  }
+
+  .wl-input:focus-visible {
+    outline: 3px solid var(--green-600);
+    outline-offset: 1px;
+  }
+
+  .wl-input[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+
+  .wl-submit {
+    position: relative;
+    min-height: 3.5rem;
+  }
+
+  @media (min-width: 34rem) {
+    .wl-row .wl-submit {
+      min-height: 3.25rem;
+    }
+  }
+
+  .wl-spinner {
+    display: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: wl-spin 700ms linear infinite;
+  }
+
+  .wl-submit[aria-busy='true'] .wl-spinner {
+    display: inline-block;
+  }
+
+  @keyframes wl-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .wl-error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    color: var(--danger);
+    font-size: var(--text-small);
+    font-weight: 550;
+  }
+
+  .wl-error[hidden] {
+    display: none;
+  }
+
+  .wl-error :global(.icon) {
+    flex: none;
+    margin-top: 0.2em;
+  }
+
+  .wl-error :global(.wl-fix) {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--green-700);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+
+  .wl-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    color: var(--body);
+    font-size: var(--text-small);
+    line-height: 1.45;
+  }
+
+  .wl-note :global(.icon) {
+    flex: none;
+    margin-top: 0.05em;
+    color: var(--green-600);
+  }
+
+  .wl-privacy {
+    margin-top: var(--space-2);
+    padding-left: calc(18px + var(--space-2));
+    font-size: var(--text-micro);
+    color: var(--muted);
+  }
+
+  .wl-privacy a {
+    color: var(--body);
+  }
+
+  .wl-privacy a:hover {
+    color: var(--ink);
+  }
+
+  .wl-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Success */
+  .wl-done {
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 24px 48px -28px rgba(10, 42, 33, 0.3);
+    animation: wl-in var(--dur-med) var(--ease-out);
+  }
+
+  .wl-done:focus {
+    outline: none;
+  }
+
+  @keyframes wl-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  .wl-done-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .wl-done-badge {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--signal);
+    color: var(--on-green);
+  }
+
+  .wl-done-text {
+    margin-top: var(--space-3);
+    color: var(--body);
+  }
+
+  .wl-done-text strong {
+    color: var(--ink);
+    font-weight: 600;
+    word-break: break-all;
+  }
+
+  .wl-profile {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .wl-profile-intro {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .wl-field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .wl-input--quiet {
+    min-height: 3rem;
+    border-radius: var(--radius-ui);
+  }
+
+  .wl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .wl-chip {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .wl-chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .wl-chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 0 0 1.5px var(--line-control);
+    color: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 550;
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      box-shadow var(--dur-fast) ease;
+  }
+
+  .wl-chip:hover span {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+
+  .wl-chip input:checked + span {
+    background: var(--green-600);
+    color: var(--on-green);
+    box-shadow: none;
+  }
+
+  .wl-chip input:focus-visible + span {
+    outline: 3px solid var(--green-600);
+    outline-offset: 2px;
+  }
+
+  .wl-profile-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .wl-skip {
+    min-height: 2.75rem;
+    padding: 0 var(--space-2);
+    border: 0;
+    background: none;
+    color: var(--body);
+    font-weight: 550;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .wl-skip:hover {
+    color: var(--ink);
+  }
+
+  .wl-thanks {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .wl-thanks[hidden] {
+    display: none;
+  }
+
+  .wl-thanks:focus {
+    outline: none;
+  }
+
+</style>

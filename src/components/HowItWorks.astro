@@ -1,0 +1,160 @@
+---
+import Icon from './Icon.astro';
+
+const STEPS = [
+  {
+    when: 'About 15 minutes',
+    title: 'Tell us what you want',
+    body: 'Upload your resume and answer a short questionnaire: target roles, locations, salary floor and companies to skip.',
+  },
+  {
+    when: 'Within 48 hours',
+    title: 'Approve your strategy',
+    body: 'Your Specialist writes a one-page Search Brief and rewrites your master resume for applicant tracking systems. Approve it, or leave comments.',
+  },
+  {
+    when: 'Every business day',
+    title: 'Watch applications go out',
+    body: 'Your Specialist finds fresh postings that fit, tailors your documents and applies on the employer’s own site. Each one shows up in your dashboard with proof.',
+  },
+];
+---
+
+<section class="section section--mist" aria-labelledby="how-title" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="how-title">From sign-up to your first applications in about two days.</h2>
+    </div>
+
+    <ol class="steps" role="list">
+      {
+        STEPS.map((s, i) => (
+          <li class="step">
+            <span class="step-num num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <p class="step-when">
+              <Icon name="clock" size={16} />
+              {s.when}
+            </p>
+            <h3>
+              <span class="visually-hidden">Step {i + 1}: </span>
+              {s.title}
+            </h3>
+            <p class="step-body">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="steps-control">
+      <Icon name="eye" size={20} />
+      <span>
+        You stay in control. Skip any job in your upcoming queue, or switch to Review mode and approve each job before
+        we apply.
+      </span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    counter-reset: step;
+  }
+
+  @media (min-width: 52rem) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-left: 4rem;
+  }
+
+  @media (min-width: 52rem) {
+    .step {
+      padding-left: 0;
+      padding-top: 4.5rem;
+    }
+
+    /* The line joining the steps: a path that lands at step 3. */
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      left: 3.75rem;
+      right: calc(-1 * var(--space-6) + 0.75rem);
+      height: 2px;
+      background: repeating-linear-gradient(to right, var(--line-strong) 0 6px, transparent 6px 12px);
+    }
+  }
+
+  .step-num {
+    position: absolute;
+    left: 0;
+    top: -0.25rem;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1.5px var(--line-strong);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  @media (min-width: 52rem) {
+    .step-num {
+      top: 0;
+    }
+  }
+
+  .step:last-child .step-num {
+    background: var(--green-600);
+    color: var(--honey);
+    box-shadow: none;
+  }
+
+  .step-when {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--green-700);
+  }
+
+  .step-body {
+    color: var(--muted);
+    max-width: 30em;
+  }
+
+  .steps-control {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+    max-width: 44rem;
+    color: var(--body);
+  }
+
+  .steps-control :global(.icon) {
+    flex: none;
+    margin-top: 0.15em;
+    color: var(--green-700);
+  }
+</style>

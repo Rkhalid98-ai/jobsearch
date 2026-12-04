@@ -1,0 +1,226 @@
+---
+import Icon from './Icon.astro';
+import { PLANS, EVERY_PLAN, BUSINESS_DAYS_PER_MONTH, usd } from '../data/plans';
+import { OFFER } from '../data/site';
+
+const firstMonth = (price: number) => Math.round(price * (100 - OFFER.firstMonthDiscount)) / 100;
+---
+
+<section class="section section--mist" aria-labelledby="pricing-title" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="pricing-title">Founding-member pricing.</h2>
+      <p>
+        Join the waitlist before we open and your first month is {OFFER.firstMonthDiscount}% off, on any plan. Nothing to
+        pay today.
+      </p>
+    </div>
+
+    <ul class="plans" role="list">
+      {
+        PLANS.map((plan) => (
+          <li class="plan">
+            <h3 class="plan-name">{plan.name}</h3>
+            <p class="plan-volume">
+              <span class="num plan-volume-n">{plan.perDay}</span>
+              <span>tailored applications every business day</span>
+            </p>
+            <p class="plan-monthly num">About {Math.round(plan.perDay * BUSINESS_DAYS_PER_MONTH)} a month</p>
+
+            <div class="plan-price">
+              <p class="plan-first">
+                <span class="num plan-first-amount">{usd(firstMonth(plan.price))}</span>
+                <span class="plan-first-label">first month</span>
+              </p>
+              <p class="plan-then num">Then {usd(plan.price)} a month</p>
+            </div>
+
+            <ul class="plan-extras" role="list">
+              {plan.extras.map((x) => (
+                <li>
+                  <Icon name="plus" size={16} />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a class="btn btn--primary plan-cta" href="#closing-email" data-focus-email="closing">
+              Join the waitlist
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="every">
+      <h3>Every plan includes</h3>
+      <ul role="list">
+        {
+          EVERY_PLAN.map((x) => (
+            <li>
+              <Icon name="check" size={18} />
+              <span>{x}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="every-note">
+        Business days are Monday to Friday in your time zone. If your search can’t support a plan’s daily number with
+        jobs that fit, we’ll recommend a smaller plan instead of padding it with bad ones.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .plans {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 56rem) {
+    .plans {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+  }
+
+  .plan {
+    display: grid;
+    grid-template-rows: auto auto auto auto 1fr auto;
+    gap: var(--space-3);
+    padding: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .plan-name {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .plan-volume {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    color: var(--body);
+    font-weight: 550;
+    line-height: 1.35;
+  }
+
+  .plan-volume-n {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .plan-monthly {
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .plan-price {
+    margin-top: var(--space-2);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .plan-first {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .plan-first-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .plan-first-label {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .plan-then {
+    margin-top: var(--space-1);
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .plan-extras {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .plan-extras li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--text-small);
+  }
+
+  .plan-extras :global(.icon) {
+    flex: none;
+    margin-top: 0.2em;
+    color: var(--green-700);
+  }
+
+  .plan-cta {
+    margin-top: var(--space-4);
+    width: 100%;
+  }
+
+  .every {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .every ul {
+    display: grid;
+    gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-5);
+  }
+
+  @media (min-width: 40rem) {
+    .every ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .every ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .every li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .every li :global(.icon) {
+    flex: none;
+    margin-top: 0.2em;
+    color: var(--signal);
+  }
+
+  .every-note {
+    margin-top: var(--space-6);
+    max-width: 46rem;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+</style>

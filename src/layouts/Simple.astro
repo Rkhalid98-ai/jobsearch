@@ -1,0 +1,57 @@
+---
+/** Plain page shell for legal and utility pages. */
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex } = Astro.props;
+---
+
+<Base title={title} description={description} noindex={noindex}>
+  <Header />
+  <main id="main" class="simple">
+    <div class="container simple-inner">
+      <slot />
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .simple {
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .simple-inner {
+    max-width: calc(44rem + 2 * var(--gutter));
+  }
+
+  .simple-inner :global(h1) {
+    font-size: var(--text-h2);
+    line-height: 1.08;
+  }
+
+  .simple-inner :global(h2) {
+    margin-top: var(--space-7);
+    font-size: 1.625rem;
+  }
+
+  .simple-inner :global(p),
+  .simple-inner :global(ul) {
+    margin-top: var(--space-4);
+  }
+
+  .simple-inner :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
+  .simple-inner :global(.simple-meta) {
+    color: var(--muted);
+    font-size: var(--text-small);
+  }
+</style>

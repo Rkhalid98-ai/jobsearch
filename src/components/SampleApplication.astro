@@ -1,0 +1,307 @@
+---
+/**
+ * "Show the work" (plan §2.2, §5.3): one example application, laid out like
+ * the application detail view in the dashboard. Clearly labeled as an example.
+ */
+import Icon from './Icon.astro';
+import { SAMPLE_APPLICATION as app } from '../data/demo';
+---
+
+<section class="section" aria-labelledby="sample-title" id="example">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="sample-title">See exactly what was sent.</h2>
+      <p>
+        Every application in your dashboard opens to the job, why we picked it, the documents we sent and proof it went
+        through.
+      </p>
+    </div>
+
+    <article class="sheet" aria-label="Example application">
+      <header class="sheet-head">
+        <div>
+          <p class="example-tag"><Icon name="doc" size={14} />Example application</p>
+          <h3 class="sheet-role">{app.role}</h3>
+          <p class="sheet-meta">
+            {app.company}, {app.place}. {app.salary}. {app.posted}.
+          </p>
+        </div>
+        <p class="sheet-match num" aria-label={`Match score ${app.match} out of 100`}>
+          <span class="sheet-match-value">{app.match}</span>
+          <span class="sheet-match-label">match</span>
+        </p>
+      </header>
+
+      <div class="sheet-body">
+        <div class="sheet-block">
+          <h4>Why we picked this job</h4>
+          <ul class="sheet-reasons" role="list">
+            {
+              app.reasons.map((r) => (
+                <li>
+                  <Icon name="check" size={18} />
+                  <span>{r}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="sheet-block sheet-block--diff">
+          <h4>What we changed in your resume</h4>
+          <ul class="diff" role="list">
+            {
+              app.resumeChanges.map((c) => (
+                <li class="diff-pair">
+                  <del>
+                    <span class="visually-hidden">Before: </span>
+                    {c.before}
+                  </del>
+                  <ins>
+                    <span class="visually-hidden">After: </span>
+                    {c.after}
+                  </ins>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="diff-note">
+            Every change comes from your real experience. We rephrase and reorder. We never invent.
+          </p>
+        </div>
+
+        <div class="sheet-block">
+          <h4>Proof</h4>
+          <dl class="proof">
+            <div>
+              <dt>Submitted</dt>
+              <dd class="num">{app.proof.submitted}</dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>{app.proof.via}</dd>
+            </div>
+            <div>
+              <dt>Confirmation</dt>
+              <dd class="num">{app.proof.confirmation}</dd>
+            </div>
+          </dl>
+          <ul class="attachments" role="list" aria-label="Documents sent">
+            <li><Icon name="doc" size={18} />Tailored resume (PDF)</li>
+            <li><Icon name="letter" size={18} />Cover letter</li>
+            <li><Icon name="proof" size={18} />Confirmation screenshot</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <div class="sample-cta">
+      <p>Every application we send for you comes with this record.</p>
+      <a class="btn btn--primary" href="#closing-email" data-focus-email="closing">Join the waitlist</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sheet {
+    border-radius: var(--radius-paper);
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px var(--line),
+      var(--shadow-paper);
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sheet-role {
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  .sheet-meta {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: var(--text-small);
+  }
+
+  .sheet-match {
+    display: grid;
+    justify-items: center;
+    flex: none;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-ui);
+    background: var(--signal-100);
+    color: #146c3e;
+  }
+
+  .sheet-match-value {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .sheet-match-label {
+    font-size: var(--text-micro);
+    font-weight: 600;
+  }
+
+  .sheet-body {
+    display: grid;
+  }
+
+  @media (min-width: 52rem) {
+    .sheet-body {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .sheet-block--diff {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  .sheet-block {
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+  }
+
+  .sheet-block + .sheet-block {
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 52rem) {
+    .sheet-block--diff {
+      border-top: 0 !important;
+    }
+  }
+
+  .sheet-block h4 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-small);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .sheet-reasons {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .sheet-reasons li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .sheet-reasons :global(.icon) {
+    flex: none;
+    margin-top: 0.2em;
+    color: var(--signal);
+  }
+
+  .diff {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .diff-pair {
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .diff del {
+    color: var(--muted);
+    text-decoration-color: rgba(83, 100, 93, 0.55);
+  }
+
+  .diff ins {
+    text-decoration: none;
+    color: var(--ink);
+    padding: 0.5rem 0.75rem;
+    border-left: 3px solid var(--honey-strong);
+    background: var(--honey-100);
+    border-radius: 0 var(--radius-paper) var(--radius-paper) 0;
+  }
+
+  .diff-note {
+    margin-top: var(--space-5);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .proof {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .proof div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    font-size: var(--text-small);
+  }
+
+  .proof dt {
+    color: var(--muted);
+  }
+
+  .proof dd {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 550;
+  }
+
+  .attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+
+  .attachments li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius-paper);
+    box-shadow: inset 0 0 0 1px var(--line);
+    background: var(--mist);
+    font-size: var(--text-micro);
+    font-weight: 600;
+    color: var(--body);
+  }
+
+  .sample-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .sample-cta p {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .attachments :global(.icon) {
+    color: var(--green-700);
+  }
+</style>

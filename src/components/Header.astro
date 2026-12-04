@@ -1,0 +1,41 @@
+---
+import Logo from './Logo.astro';
+---
+
+<header class="top band">
+  <div class="container top-inner">
+    <a class="top-home" href="/" aria-label="Landed By home"><Logo /></a>
+    <a class="btn btn--sm btn--ghost top-cta" href="#hero-email" data-focus-email="hero">Join the waitlist</a>
+  </div>
+</header>
+
+<style>
+  .top-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .top-inner {
+      padding-top: var(--space-5);
+      padding-bottom: var(--space-5);
+    }
+  }
+
+  .top-home {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  @media (max-width: 30rem) {
+    .top-cta {
+      padding-inline: 0.875rem;
+    }
+  }
+</style>

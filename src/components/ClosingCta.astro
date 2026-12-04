@@ -1,0 +1,54 @@
+---
+import WaitlistForm from './WaitlistForm.astro';
+---
+
+<section class="closing band" aria-labelledby="closing-title" id="join">
+  <div class="container closing-inner">
+    <h2 id="closing-title">Get your first month at half price.</h2>
+    <p class="lead closing-lead">
+      Join the waitlist today. We’ll email you when founding spots open, and you pay nothing until you decide to start.
+    </p>
+    <WaitlistForm id="closing" />
+  </div>
+</section>
+
+<style>
+  .closing {
+    padding-block: var(--section-y);
+    background:
+      radial-gradient(48rem 24rem at 50% 120%, rgba(255, 255, 255, 0.85), transparent 70%),
+      var(--mint);
+  }
+
+  .closing-inner {
+    display: grid;
+    justify-items: start;
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .closing-inner {
+      justify-items: center;
+      text-align: center;
+    }
+
+    .closing-inner :global(.wl-note) {
+      justify-content: center;
+    }
+
+    .closing-inner :global(.wl-label) {
+      text-align: left;
+    }
+
+    .closing-inner :global(.wl-done) {
+      text-align: left;
+    }
+  }
+
+  .closing-lead {
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-6);
+    color: var(--body);
+  }
+</style>
