@@ -14,5 +14,5 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "landedby-waitlist"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "7d990f50-7663-4f08-81a9-527b27522c1b"
 migrations_dir = "migrations"
